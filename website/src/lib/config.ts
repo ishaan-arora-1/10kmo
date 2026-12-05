@@ -82,12 +82,15 @@ export const PRICE_VALUES: Record<WebPlan, number> = {
 };
 
 /**
- * Intro offer (2026-11-06): the first month of the monthly plan is $1.99, then $4.99 a month.
- * It's a Paddle discount ($3 off the first payment only, monthly price only) that checkout
- * applies when VITE_PADDLE_MONTHLY_INTRO_DISCOUNT is set. Unset: monthly is $4.99 from the start.
+ * Intro offer: the first month of the monthly plan is $1.99, then $4.99 a month. It's a Paddle
+ * discount ($3 off the first payment only, monthly price only) that checkout applies when this is
+ * on and VITE_PADDLE_MONTHLY_INTRO_DISCOUNT is set. Ran 2026-11-06 to 2026-12-06; off since then,
+ * so monthly is $4.99 from the start. Set to true to bring it back.
  */
+const MONTHLY_INTRO_ON = false;
+
 export const MONTHLY_INTRO: { label: string; value: number } | null =
-  PAYMENTS === "paddle" && PADDLE.monthlyIntroDiscount ? { label: "$1.99", value: 1.99 } : null;
+  MONTHLY_INTRO_ON && PAYMENTS === "paddle" && PADDLE.monthlyIntroDiscount ? { label: "$1.99", value: 1.99 } : null;
 
 /** What the first payment costs: the intro price on monthly while it runs, else the plan price. */
 export const FIRST_PRICE_LABELS: Record<WebPlan, string> = {
